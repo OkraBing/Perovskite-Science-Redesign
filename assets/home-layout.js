@@ -1,34 +1,23 @@
 (function () {
   'use strict';
   const hero = document.querySelector('.view-home .hero');
-  const brand = hero.querySelector('.hero-brand');
-  const partners = hero.querySelector('.hero-partners');
+  const partners = document.querySelector('.view-home .hero-partners');
   const logos = [...partners.querySelectorAll('img')];
   let frame = 0;
+  const HEIGHT = 18; // 所有标识的基准高度；字面撑满的标识用 data-optical-scale 略微收小
   function measure() {
     frame = 0;
-    if (!hero.getClientRects().length) return;
-    if (logos.every(logo => logo.naturalWidth && logo.naturalHeight)) {
-      // Fit the visible artwork, excluding transparent padding in the source PNG.
-      const bounds = logos.map(logo => logo.dataset.visibleBounds
-        ? logo.dataset.visibleBounds.split(' ').map(Number)
-        : [0, 0, logo.naturalWidth, logo.naturalHeight]);
-      const ratios = bounds.map(([, , width, height]) => width / height);
-      const divider = partners.querySelector('.hero-partner-divider').getBoundingClientRect().width;
-      const styleGap = getComputedStyle(partners).columnGap;
-      const gap = styleGap.endsWith('%') ? partners.clientWidth * parseFloat(styleGap) / 100 : parseFloat(styleGap);
-      const height = Math.min(26, (partners.clientWidth - divider - gap * 2) / ratios.reduce((sum, ratio) => sum + ratio, 0));
-      logos.forEach((logo, index) => {
-        const [left, top, visibleWidth, visibleHeight] = bounds[index];
-        const scale = height / visibleHeight;
-        const frame = logo.parentElement;
-        frame.style.width = `${visibleWidth * scale}px`;
-        frame.style.height = `${height}px`;
-        logo.style.width = `${logo.naturalWidth * scale}px`;
-        logo.style.height = `${logo.naturalHeight * scale}px`;
-        logo.style.transform = `translate(${-left * scale}px, ${-top * scale}px)`;
-      });
-    }
+    if (!hero.getClientRects().length || !logos.every(logo => logo.naturalWidth && logo.naturalHeight)) return;
+    logos.forEach(logo => {
+      // 只显示图片里的有效图形，去掉原图的留白和相邻标识
+      const [left, top, width, height] = logo.dataset.visibleBounds.split(' ').map(Number);
+      const scale = HEIGHT * Number(logo.dataset.opticalScale || 1) / height;
+      logo.parentElement.style.width = `${width * scale}px`;
+      logo.parentElement.style.height = `${height * scale}px`;
+      logo.style.width = `${logo.naturalWidth * scale}px`;
+      logo.style.height = `${logo.naturalHeight * scale}px`;
+      logo.style.transform = `translate(${-left * scale}px, ${-top * scale}px)`;
+    });
   }
   function schedule() { if (!frame) frame = requestAnimationFrame(measure); }
   const resize = new ResizeObserver(schedule);

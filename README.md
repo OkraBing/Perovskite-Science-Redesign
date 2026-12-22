@@ -4,6 +4,8 @@
 
 设计稿：[曜灵 Design System（Figma）](https://www.figma.com/design/DFCKpxbBVnPEduUg8yRISF)
 
+在线查看：[科研平台](https://okrabing.github.io/Perovskite-Science-Redesign/) · [实验平台 2](https://okrabing.github.io/Perovskite-Science-Redesign/experiments-v2.html#workbench) · [实验平台 1](https://okrabing.github.io/Perovskite-Science-Redesign/experiments.html#workbench)
+
 ## 本地打开
 
 ```sh
