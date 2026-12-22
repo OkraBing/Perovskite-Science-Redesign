@@ -295,3 +295,26 @@ body :is(input, textarea, select):user-invalid, body :is(input, textarea, select
 .xp-agent-cases, .xp-v2-body .xp-agent-main.is-empty .xp-agent-cases { justify-content: flex-start; }
 .xp-agent-case { border: 1px solid var(--line-default); background: transparent; }
 .xp-agent-case[aria-pressed="true"] { background: var(--bg-hover); border-color: var(--line-strong); color: var(--text-primary); }
+
+/* ---------- 资料库：对话是一级，文件收进它下面的浅色面板 ----------
+   标题留在画布上；面板缩进到标题文字的位置，图标悬在左侧。 */
+.view-knowledge { --kb-indent: 28px; }
+.kb-session { gap: 12px; }
+.kb-session + .kb-session { padding-block-start: 12px; }
+.kb-session > .ui-section-head { padding: 0; border: 0; }
+.kb-session-title { font: var(--type-section); }
+.kb-session-link { gap: 10px; }
+.kb-session-link > .ui-icon { width: 18px; height: 18px; color: var(--text-muted); }
+.kb-session-body { gap: 0; margin-inline-start: var(--kb-indent); background: var(--bg-panel); border: 1px solid var(--line-subtle); border-radius: var(--dr-radius-md); }
+.kb-file-category { gap: 4px; padding: 12px 8px 8px; }
+.kb-file-category + .kb-file-category { border-top: 1px solid var(--line-subtle); }
+.kb-category-head { padding-inline: 8px; }
+.kb-category-head h3 { font: var(--type-caption); color: var(--text-muted); }
+.kb-category-empty { padding: 0 8px 4px; }
+.kb-file-row { margin-inline: 0; padding: 6px 8px; border-radius: 6px; }
+.kb-file-row > .kb-mf-name { color: var(--text-secondary); }
+.kb-file-row:hover, .kb-file-row:focus-within { background: var(--bg-raised); }
+.kb-file-row:is(:hover, :focus-within) > .kb-mf-name { color: var(--text-primary); }
+.kb-files-toggle { font: var(--type-caption); }
+.kb-files-toggle:hover { background: var(--bg-raised); }
+@media (max-width: 560px) { .view-knowledge { --kb-indent: 0px; } }

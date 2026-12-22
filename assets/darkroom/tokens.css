@@ -82,6 +82,7 @@
   --dr-radius-full: 999px;
   --type-display: 500 32px/42px var(--sans);
   --type-page: 500 22px/30px var(--sans);
+  --type-section: 500 18px/26px var(--sans);
   --type-title: 500 16px/24px var(--sans);
   --type-body: 400 14px/22px var(--sans);
   --type-reading: 400 15px/26px var(--sans);
@@ -99,6 +100,7 @@
   :root {
     --type-display: 500 40px/52px var(--sans);
     --type-page: 500 26px/36px var(--sans);
+    --type-section: 500 20px/28px var(--sans);
     --type-title: 500 18px/26px var(--sans);
     --type-body: 400 15px/24px var(--sans);
     --type-reading: 400 16px/28px var(--sans);
