@@ -110,6 +110,9 @@
     const template = document.createElement('template');
     template.innerHTML = window.PVKAgentRoute.labelHTML(html);
     template.content.querySelectorAll('.agent-pill[data-agent-identity]').forEach((pill) => {
+      // 标签和标题之间靠间距区分，去掉残留的分隔点。
+      const after = pill.nextSibling;
+      if (after?.nodeType === Node.TEXT_NODE) after.nodeValue = after.nodeValue.replace(/^\s*·\s*/, '');
       const id = pill.dataset.agentIdentity;
       const stepIndex = Number(pill.closest('[data-process-step]')?.dataset.processStep);
       if (!agentNames[id] || !Number.isInteger(stepIndex) || !delegations(plan[stepIndex]).some((entry) => entry.id === id)) return;

@@ -1,6 +1,6 @@
 /* 完整 CAD 预览页：独立页面，直接使用 token */
 :root { color-scheme: dark; --sans: "Inter", -apple-system, "PingFang SC", "Microsoft YaHei UI", sans-serif; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
-body { background: var(--bg-well); color: var(--text-primary); font: var(--type-body); min-width: 1024px; }
+body { background: var(--bg-well); color: var(--text-primary); font: var(--type-body); min-width: 0; }
 header, .motion-bar, footer { background: var(--bg-panel); border-color: var(--line-subtle); }
 .workflow-info { background: var(--bg-canvas); border-color: var(--line-subtle); }
 h1 { font: var(--type-page); } p, footer, .resolution, .motion-caption span, .workflow-info span, .motion-track output { color: var(--text-muted); }

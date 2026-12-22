@@ -45,10 +45,14 @@
     // Absolute content floors take precedence over old saved pixel preferences.
     // Reserve a scrollable canvas only when the proportional limits cannot fit.
     const rightMinimum = (rightVisible ? metrics.min : 0) + (expanded ? metrics.agentMin : 0);
-    const canvasMinimum = Math.max(minimumWidth, rightMinimum / 0.8 + dividers);
+    const canvasMinimum = Math.max(minimumWidth, !expanded && rightVisible ? metrics.flow + metrics.min + dividers : rightMinimum / 0.8 + dividers);
+    // 放不下两栏时先收起侧栏，把空间让给内容。
+    if (rightVisible && host.clientWidth && host.clientWidth < canvasMinimum) window.PVKSidebar?.compactForPanels?.();
     const canvasWidth = expanded || rightVisible ? Math.max(host.clientWidth, canvasMinimum) : host.clientWidth;
     const total = rightBounds(canvasWidth, dividers);
     if (!expanded && rightVisible) total.min = Math.max(total.min, metrics.min);
+    // 对话栏先保住可读宽度（flow-min），剩下的才给工作台，避免窄窗口里正文被挤成一条。
+    if (!expanded && rightVisible) total.max = Math.max(total.min, Math.min(total.max, canvasWidth - dividers - metrics.flow));
     if (expanded && !rightVisible) total.min = Math.max(total.min, metrics.agentMin);
     const key = [canvasWidth, expanded, rightVisible, metrics.min].join(':');
     let result, agent;

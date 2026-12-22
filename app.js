@@ -719,7 +719,7 @@
   });
   function messageFilesHTML(message, session) {
       const fileNames = [...new Set([...(message.files || []), ...(message.references || []).filter((reference) => ['file', 'document'].includes(reference.cat)).map((reference) => reference.cat === 'file' ? reference.id : reference.text)])].filter(window.PVKFiles.allowed);
-      return fileNames.length ? `<div class="case-files" role="list" tabindex="0" aria-label="本条消息的资料，可横向滚动">${fileNames.map((name) => {
+      return fileNames.length ? `<div class="case-files" role="list" tabindex="0" aria-label="本条消息的资料">${fileNames.map((name) => {
         const nameHTML = window.PVKDeviceDemoUI?.fileNameHTML(name, message, session) || window.PVKResources?.fileNameHTML(name, session.id) || `<div class="kb-mf-open" title="${escapeAttr(name)}"><span class="kb-mf-name">${escapeHtml(name)}</span></div>`;
         return window.PVKFiles.card(name, nameHTML, { preview: true });
       }).join('')}</div>` : '';

@@ -28,6 +28,7 @@
     document.body.append(d);d.showModal();
   });}};
 
-  // 被省略的文件名，悬停时给出全名。
-  document.addEventListener('pointerover',e=>{const n=e.target.closest?.('.kb-mf-name');if(n&&!n.title&&n.scrollWidth>n.clientWidth)n.title=n.textContent.trim();});
+  // 任何被省略号截断的文字，悬停或聚焦时都能看到全文。
+  function fullText(e){let n=e.target;for(let i=0;n&&n.nodeType===1&&i<4;i++,n=n.parentElement){if(n.scrollWidth>n.clientWidth+1&&getComputedStyle(n).textOverflow==='ellipsis'){if(!n.title&&!n.closest('[title]'))n.title=n.textContent.trim();return;}}}
+  document.addEventListener('pointerover',fullText);document.addEventListener('focusin',fullText);
 })();

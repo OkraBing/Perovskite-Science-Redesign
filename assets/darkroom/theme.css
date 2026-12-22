@@ -318,3 +318,92 @@ body :is(input, textarea, select):user-invalid, body :is(input, textarea, select
 .kb-files-toggle { font: var(--type-caption); }
 .kb-files-toggle:hover { background: var(--bg-raised); }
 @media (max-width: 560px) { .view-knowledge { --kb-indent: 0px; } }
+
+/* 菜单：选项之间一条很淡的线，分组之间略清楚一点 */
+.pl-menu { gap: 0; }
+.pl-menu > .pl-mi + .pl-mi { position: relative; }
+.pl-menu > .pl-mi + .pl-mi::before { content: ""; position: absolute; inset: 0 12px auto; height: 1px; background: color-mix(in srgb, var(--line-default) 55%, transparent); pointer-events: none; }
+.pl-menu > .pl-mi:is(:hover, :focus-visible)::before, .pl-menu > .pl-mi:is(:hover, :focus-visible) + .pl-mi::before { opacity: 0; }
+.dr-menu-sep, .pl-menu > .at-gap-line { flex: none; height: 1px; margin: 6px 0; background: var(--line-default); }
+
+/* ========== 内容完整与滚动范围 ==========
+   每页一个主滚动区；放得下就全展示，放不下先换行或压缩列宽，最后才省略。 */
+:root { --workbench-width-min: 340px; --workbench-flow-min: 400px; }
+
+/* 附件卡片：换行铺开，不再藏在没有提示的横向滚动里 */
+.case-files { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 168px), 1fr)); overflow: visible; max-width: 100%; }
+.case-file { flex: none; width: auto; min-width: 0; }
+.chat-flow .is-user > .case-files > .case-file:first-child { margin-inline-start: 0; }
+.chat-flow .is-user > .case-files:has(> .case-file:only-child) { display: flex; justify-content: flex-end; }
+.chat-flow .is-user > .case-files > .case-file:only-child { width: min(100%, 224px); }
+.composer .composer-files { max-height: 132px; overflow-y: auto; }
+
+/* 检索来源：DOI、年份、期刊放不下就换行 */
+.retrieval-result > .kb-mf-name { white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+
+/* 工作台任务列表 */
+body.xp-body #workbenchView .dr-bench-panel .xp-task-list { overflow: visible; }
+.dr-bench-panel .xp-task-row { margin: 0; padding-inline: 0; }
+
+/* 宽表格：压缩列宽，1000px 的窗口里也能看到全部列 */
+.xp-body .xp-task-table { min-width: 660px; }
+.xp-body .xp-data-table { min-width: 690px; }
+.xp-body .lab-device-review > table { min-width: 0; }
+@container xp-table (max-width: 1040px) {
+  .xp-body .xp-task-table :is(th, td), .xp-body .xp-data-table :is(th, td) { padding-inline: 10px; }
+  .xp-body:not(.xp-v2-body) .xp-task-table th:nth-child(2) { width: 64px; } .xp-body:not(.xp-v2-body) .xp-task-table th:nth-child(3) { width: 72px; }
+  .xp-body:not(.xp-v2-body) .xp-task-table th:nth-child(4) { width: 94px; } .xp-body:not(.xp-v2-body) .xp-task-table th:is(:nth-child(5), :nth-child(6)) { width: 112px; } .xp-body:not(.xp-v2-body) .xp-task-table th:last-child { width: 86px; }
+  .xp-body .xp-data-table th:first-child { width: 40px; } .xp-body .xp-data-table th:nth-child(2) { width: 118px; } .xp-body .xp-data-table th:nth-child(4) { width: 76px; }
+  .xp-body .xp-data-table th:nth-child(5) { width: 118px; } .xp-body .xp-data-table th:is(:nth-child(6), :nth-child(7)) { width: 84px; } .xp-body .xp-data-table th:last-child { width: 82px; }
+  .xp-v2-body .xp-task-table col.xp-col-count { width: 9%; } .xp-v2-body .xp-task-table col.xp-col-type { width: 12%; } .xp-v2-body .xp-task-table col.xp-col-task { width: 21%; }
+}
+@container xp-table (max-width: 800px) { .xp-body .lab-device-review :is(th, td) { padding-inline: 8px; } .xp-body .lab-device-review tbody th { min-width: 84px; } }
+
+/* 结果页、执行记录：跟着页面一起滚，不在里面再套一层滚动 */
+.xp-body .lab-result-workbench, .xp-body .lab-result-workbench > * { height: auto; max-height: none; }
+.xp-body .lab-result-selection > .lab-table-wrap, .xp-body .lab-result-detail { overflow: visible; }
+body:not(.xp-v2-body) .lab-sample-flow .lab-table-wrap { max-height: none; overflow: visible; }
+.xp-v2-body .lab-sample-flow :is(th, td) { padding-inline: 8px; }
+.xp-v2-body .lab-sample-flow .lab-badge { flex-wrap: nowrap; }
+
+/* 滚动条用暗色，别的地方不再出现浅灰粗条 */
+:root .xp-v2-body .lab-table-wrap::-webkit-scrollbar-thumb { background: var(--line-strong) !important; }
+:root .xp-v2-body .lab-table-wrap::-webkit-scrollbar-track { background: transparent !important; }
+@supports not selector(::-webkit-scrollbar) { :root .xp-v2-body .lab-table-wrap { scrollbar-color: var(--line-strong) transparent !important; } }
+
+/* 品牌字：端砚·曜灵 + 智能体名称，矢量，和输入框左对齐 */
+.dr-name { display: block; width: auto; height: 108px; }
+.view-home .hero-title, .xp-agent-empty h2 { line-height: 0; }
+.view-home .hero { gap: 28px; }
+.xp-agent-empty { padding-bottom: 28px !important; }
+@media (width > 1440px) and (min-height: 860px) { .dr-name { height: 128px; } }
+@media (max-height: 640px) { .dr-name { height: 84px; } }
+
+/* 执行过程：标签、标题、子步骤的间距 */
+.chat-stream .pstep-title:has(> .agent-pill) { display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: 8px; row-gap: 4px; }
+.chat-stream .pstep, .chat-stream .pstep.is-done { gap: 12px; padding: 0 0 16px; }
+.chat-stream .pstep:last-child { padding-bottom: 4px; }
+.chat-stream .pstep:has(.pstep-title > .agent-pill) > .pstep-dot { margin-top: 4px; }
+.chat-stream .pstep-body { padding-top: 0; }
+.flow-process .process-operations { margin-top: 8px; padding: 10px 12px; gap: 6px; }
+.flow-process .process-operation { align-items: flex-start; gap: 8px; padding-block: 0; }
+.flow-process .process-operation .psub-ic { height: 22px; }
+.process-operation .text-btn { min-height: 22px; margin: 0; padding: 0; line-height: 22px; }
+
+/* 窄面板里的小表格再收紧一点 */
+@media (max-width: 1240px) { .xp-v2-body .lab-sample-flow :is(th, td) { padding-inline: 5px; } .xp-v2-body .lab-sample-flow .lab-badge { font-size: 11px; gap: 4px; } }
+.workbench-pane .table-region .tbl :is(th, td) { padding-inline: 8px; }
+.workbench-pane .table-region { overflow-x: auto; }
+/* 标识在脚本算好尺寸前就占固定高度，避免首屏被原图撑开 */
+.view-home .hero-logo-frame { height: 18px; }
+.view-home .hero-logo { height: 18px; width: auto; }
+/* 执行记录：样品列表比画面长时，画面停在视口里，不留空块 */
+body.xp-body:not(.xp-v2-body) .lab-run-workspace { align-items: start; }
+body.xp-body:not(.xp-v2-body) .lab-run-lab { position: sticky; top: 16px; }
+@container xp-table (max-width: 1040px) { .xp-body:not(.xp-v2-body) .xp-task-table th:nth-child(5), .xp-body:not(.xp-v2-body) .xp-task-table th:nth-child(6) { width: 104px; } .xp-body:not(.xp-v2-body) .xp-task-table th:last-child { width: 104px; } }
+/* 数字和单位紧挨着 */
+.lab-telemetry-value { display: inline-flex !important; align-items: baseline; gap: 4px; }
+.lab-telemetry-value > * { min-width: 0 !important; width: auto !important; margin: 0 !important; }
+@media (max-width: 1080px) { .xp-v2-body .lab-sample-flow :is(th, td) { padding-inline: 3px; } }
+.xp-body .lab-telemetry-value { min-width: 0; }
+@media (max-width: 1100px) { body.xp-v2-body .xp-v2-run-page .lab-workspace.lab-run-workspace { grid-template-columns: minmax(0, 1fr) 256px !important; } }
