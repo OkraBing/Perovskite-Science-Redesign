@@ -1,0 +1,105 @@
+/* Project reading column. Measure against the central conversation container,
+   so workbench resizing and viewport resizing use the same layout rules. */
+:root { --pvk-chat-max-width: 48rem; }
+
+/* One spacing scale for reading: related content 8, groups 16, turns 32. */
+#chatStream { gap: 0; padding-bottom: 0; }
+#chatStream > .message-row { gap: var(--space-2); }
+#chatStream > .message-row + .message-row { margin-top: var(--space-4); }
+#chatStream > .assistant-row + .user-row { margin-top: var(--space-8); }
+#chatStream > .message-row > :is(.recipe-confirmation-slot, .device-demo-message-artifacts):empty { display: none; }
+#chatStream > .message-row > .conversation-answer { margin: 0; padding: 0; }
+#chatStream > .message-row > .conversation-answer:has(> .conversation-prose:empty:not([aria-busy])) { display: none; }
+#chatStream .device-demo-message-artifacts { margin: 0; }
+
+/* Quiet, persistent controls at the end of each completed main reply. */
+#chatStream .message-feedback { display: flex; align-items: center; justify-content: flex-start; gap: var(--space-2); width: fit-content; }
+#chatStream .message-feedback[hidden] { display: none; }
+#chatStream .message-feedback-button {
+  width: var(--space-6);
+  height: var(--space-6);
+  margin: 0;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted-fg);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+#chatStream .message-feedback-button[aria-pressed="true"] { background: transparent; color: var(--foreground); }
+#chatStream .message-feedback-button:hover { background: var(--muted); color: var(--foreground); }
+#chatStream .message-feedback-button svg { stroke: none; }
+#chatStream .message-feedback-button .feedback-filled { display: none; }
+#chatStream .message-feedback-button[aria-pressed="true"] .feedback-outline { display: none; }
+#chatStream .message-feedback-button[aria-pressed="true"] .feedback-filled { display: initial; }
+#chatStream .message-feedback-button:focus-visible { outline: var(--focus-width) solid var(--focus-color); outline-offset: var(--focus-offset); }
+
+/* Reuse the same reading blocks in the main and agent conversations. */
+.conversation-prose { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.conversation-prose > :is(p, h3, ul, ol, div) { margin: 0; min-width: 0; }
+.conversation-prose > .conversation-heading:not(:first-child) { margin-top: var(--space-2); }
+.conversation-prose > :is(ul, ol) { display: flex; flex-direction: column; gap: var(--space-2); padding-inline-start: var(--space-6); }
+.conversation-prose li { padding-inline-start: var(--space-1); }
+.conversation-prose .conversation-table { overflow-x: auto; }
+.conversation-prose .conversation-table > table { width: 100%; }
+.conversation-prose .conversation-table :is(th, td) { overflow-wrap: anywhere; }
+.conversation-prose :is(.conversation-table, .ui-code-scroll):focus-visible { outline: var(--focus-width) solid var(--focus-color); outline-offset: var(--focus-offset); }
+.conversation-prose .ui-code-pre { overflow-wrap: normal; }
+
+/* Execution entries sit directly beneath their step, without a tool group. */
+.flow-process .process-operations {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: var(--space-2);
+  padding: var(--space-2);
+  background: var(--subtle);
+  border-radius: var(--surface-radius);
+}
+.flow-process .process-operation { padding-left: 0; }
+.flow-process .process-operation::before { display: none; }
+
+.view-conversation .conversation-main > :is(.chat-flow, .composer) {
+  padding-inline: clamp(var(--space-4), 4cqi, var(--space-8));
+}
+/* Agent conversations retain horizontal columns at every width. When even
+   compact navigation cannot free enough room, only this region scrolls. */
+.view-conversation .conversation-layout.chat-page.has-agent-layout {
+  display: grid; height: 100dvh; min-height: 0; overflow-x: auto; overflow-y: hidden;
+}
+.view-conversation .conversation-layout.has-agent-layout .conversation-center { grid-area: flow; height: 100%; min-height: 0; }
+.view-conversation .has-agent-layout .conversation-columns { min-height: 0; }
+.view-conversation .has-agent-layout .conversation-main { grid-template-rows: minmax(0, 1fr) auto; }
+.view-conversation .has-agent-layout .conversation-main > .chat-flow { grid-area: 1 / 1 / -1 / 2; overflow-y: auto; }
+.view-conversation .has-agent-layout .conversation-main > .composer { grid-area: 2 / 1; margin-inline-end: var(--sidebar-inset); }
+.view-conversation .has-agent-layout .work-panel-wrap { margin: 0; }
+.view-conversation .has-agent-layout .wp-split { display: block; }
+.view-conversation .has-agent-layout .wp-split[hidden] { display: none; }
+.view-conversation .has-agent-layout .work-panel-wrap > .workbench-shell { flex: 1; height: 100%; }
+.view-conversation .has-agent-layout .wp-body { overflow-y: auto; }
+.view-conversation .has-agent-layout .subagent-conversation { max-height: none; }
+.view-conversation .conversation-main > :is(.chat-flow, .composer) > .chat-col {
+  width: 100%;
+  min-width: 0;
+  max-width: var(--pvk-chat-max-width);
+  margin-inline: auto;
+}
+/* Single-column conversations use the same floating dock as workbench mode. */
+.view-conversation .conversation-main > .composer { grid-area: 2 / 1; }
+/* Match the sidebar's stable track and keep the floating input aligned with
+   the message content, including short conversations without overflow. */
+.view-conversation .conversation-main > .chat-flow { scrollbar-gutter: stable; }
+.view-conversation .conversation-main > .composer { margin-inline-end: var(--sidebar-inset); }
+@media (min-width: 1101px) {
+  .view-conversation .conversation-main > .chat-flow { grid-area: 1 / 1 / -1 / 2; }
+}
+
+@media (max-width: 1100px) {
+  .view-conversation .chat-page.has-panel { display: flex; flex-direction: column; height: auto; }
+  .view-conversation .chat-page.has-panel .work-panel-wrap { margin-inline: 0; }
+  .view-conversation .conversation-center,
+  .view-conversation .conversation-columns { min-height: 0; }
+  .view-conversation .conversation-main > .chat-flow { grid-area: 1 / 1; }
+  /* Ordinary compact chats scroll with the document, so have no inner track. */
+  .view-conversation .conversation-main > .composer { margin-inline-end: 0; }
+  .view-conversation .is-case-conversation .conversation-main > .composer { margin-inline-end: var(--sidebar-inset); }
+}

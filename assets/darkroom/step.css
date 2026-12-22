@@ -1,0 +1,15 @@
+/* 完整 CAD 预览页：独立页面，直接使用 token */
+:root { color-scheme: dark; --sans: "Inter", -apple-system, "PingFang SC", "Microsoft YaHei UI", sans-serif; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+body { background: var(--bg-well); color: var(--text-primary); font: var(--type-body); min-width: 1024px; }
+header, .motion-bar, footer { background: var(--bg-panel); border-color: var(--line-subtle); }
+.workflow-info { background: var(--bg-canvas); border-color: var(--line-subtle); }
+h1 { font: var(--type-page); } p, footer, .resolution, .motion-caption span, .workflow-info span, .motion-track output { color: var(--text-muted); }
+button, select { background: transparent; border-color: var(--line-default); color: var(--text-primary); border-radius: var(--dr-radius-md); padding: 7px 12px; }
+select { background: var(--bg-canvas); }
+button:hover, select:hover { background: var(--bg-hover); }
+button[aria-pressed="true"] { background: var(--line-default); border-color: var(--line-default); color: var(--text-primary); }
+#playMotion:not(:disabled) { background: var(--action-primary); border-color: var(--action-primary); color: var(--action-on-primary); }
+.divider { background: var(--line-default); }
+#labSceneStatus { background: var(--bg-raised); border-color: var(--line-default); color: var(--text-secondary); }
+input { accent-color: var(--action-primary) !important; } #acquisitionState { color: var(--film-perovskite) !important; }
+:is(button, select, input):focus-visible { outline-color: var(--focus-ring); }

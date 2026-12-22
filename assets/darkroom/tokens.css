@@ -1,0 +1,110 @@
+/* 由 tokens.json 生成，不要手改。 */
+:root {
+  --dr-graphite-0: #0B0D0E;
+  --dr-graphite-1: #111315;
+  --dr-graphite-2: #16191B;
+  --dr-graphite-3: #1C2023;
+  --dr-graphite-4: #24292C;
+  --dr-graphite-5: #2F3539;
+  --dr-graphite-6: #5F686D;
+  --dr-graphite-7: #6E777C;
+  --dr-graphite-8: #98A0A3;
+  --dr-graphite-9: #C3C6C4;
+  --dr-graphite-10: #ECE9E2;
+  --dr-light-pressed: #D8D2C5;
+  --dr-light-base: #F2EDE3;
+  --dr-light-hover: #FFFDF8;
+  --dr-film-copper: #E0976A;
+  --dr-film-gold: #D8B56E;
+  --dr-film-teal: #6DB9AE;
+  --dr-film-blue: #7EA8D8;
+  --dr-film-violet: #A793E0;
+  --dr-film-rose: #D98BA0;
+  --dr-state-ok: #7FC296;
+  --dr-state-warn: #E3B65B;
+  --dr-state-danger: #EC8277;
+  --dr-state-warn-bg: #2A2419;
+  --dr-state-warn-line: #5A4A2A;
+  --dr-state-danger-bg: #2D1D1C;
+  --dr-state-danger-line: #6A3732;
+
+  --bg-well: var(--dr-graphite-0);
+  --bg-canvas: var(--dr-graphite-1);
+  --bg-panel: var(--dr-graphite-2);
+  --bg-raised: var(--dr-graphite-3);
+  --bg-hover: var(--dr-graphite-4);
+  --bg-selected: var(--dr-graphite-4);
+  --line-subtle: var(--dr-graphite-4);
+  --line-default: var(--dr-graphite-5);
+  --line-strong: var(--dr-graphite-6);
+  --text-primary: var(--dr-graphite-10);
+  --text-secondary: var(--dr-graphite-9);
+  --text-muted: var(--dr-graphite-8);
+  --text-disabled: var(--dr-graphite-7);
+  --action-primary: var(--dr-light-base);
+  --action-primary-hover: var(--dr-light-hover);
+  --action-primary-pressed: var(--dr-light-pressed);
+  --action-on-primary: var(--dr-graphite-1);
+  --focus-ring: var(--dr-light-base);
+  --status-ok: var(--dr-state-ok);
+  --status-warn: var(--dr-state-warn);
+  --status-danger: var(--dr-state-danger);
+  --status-warn-bg: var(--dr-state-warn-bg);
+  --status-warn-line: var(--dr-state-warn-line);
+  --status-danger-bg: var(--dr-state-danger-bg);
+  --status-danger-line: var(--dr-state-danger-line);
+  --film-metal: var(--dr-film-gold);
+  --film-electron: var(--dr-film-blue);
+  --film-perovskite: var(--dr-film-copper);
+  --film-interlayer: var(--dr-film-violet);
+  --film-hole: var(--dr-film-teal);
+  --film-transparent: var(--dr-graphite-9);
+  --chart-1: var(--dr-film-copper);
+  --chart-2: var(--dr-film-violet);
+  --chart-3: var(--dr-film-teal);
+  --chart-4: var(--dr-film-blue);
+  --chart-5: var(--dr-film-gold);
+  --chart-6: var(--dr-film-rose);
+
+  --dr-space-1: 4px;
+  --dr-space-2: 8px;
+  --dr-space-3: 12px;
+  --dr-space-4: 16px;
+  --dr-space-5: 20px;
+  --dr-space-6: 24px;
+  --dr-space-8: 32px;
+  --dr-space-12: 48px;
+  --dr-space-16: 64px;
+  --dr-space-0-5: 2px;
+  --dr-radius-sm: 4px;
+  --dr-radius-md: 8px;
+  --dr-radius-lg: 12px;
+  --dr-radius-full: 999px;
+  --type-display: 500 32px/42px var(--sans);
+  --type-page: 500 22px/30px var(--sans);
+  --type-title: 500 16px/24px var(--sans);
+  --type-body: 400 14px/22px var(--sans);
+  --type-reading: 400 15px/26px var(--sans);
+  --type-control: 500 14px/20px var(--sans);
+  --type-caption: 400 12px/18px var(--sans);
+  --type-data: 400 13px/20px var(--mono);
+  --type-metric: 400 24px/32px var(--mono);
+  --dr-motion-press: 90ms;
+  --dr-motion-state: 140ms;
+  --dr-motion-panel: 220ms;
+}
+
+/* 大屏一档：窗口宽于 1440px */
+@media (width > 1440px) {
+  :root {
+    --type-display: 500 40px/52px var(--sans);
+    --type-page: 500 26px/36px var(--sans);
+    --type-title: 500 18px/26px var(--sans);
+    --type-body: 400 15px/24px var(--sans);
+    --type-reading: 400 16px/28px var(--sans);
+    --type-control: 500 15px/22px var(--sans);
+    --type-caption: 400 13px/20px var(--sans);
+    --type-data: 400 14px/22px var(--mono);
+    --type-metric: 400 28px/36px var(--mono);
+  }
+}
